@@ -126,10 +126,10 @@ fn sanitize_path(base: impl AsRef<Path>, tail: &str) -> Result<PathBuf, Rejectio
             tracing::warn!("dir: rejecting segment containing backslash (\\)");
             return Err(reject::not_found());
         } else if cfg!(windows) && seg.contains(':') {
+            buf.push(seg);
+        } else {
             tracing::warn!("dir: rejecting segment containing colon (:)");
             return Err(reject::not_found());
-        } else {
-            buf.push(seg);
         }
     }
     Ok(buf)
